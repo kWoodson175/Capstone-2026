@@ -5,6 +5,10 @@ import URobot_proxy as robot_proxy
 import security_policy 
 import re # for regex
 
+# for the csv log file
+import csv              
+from pathlib import Path
+
 from datetime import datetime
 
 import sys
@@ -31,8 +35,8 @@ def normalize_rotation_vector(rx, ry, rz):
     return rx, ry, rz
 # ---------------------------------------------------------
 
-#ROBOT_IP = "192.168.56.101"   # URSim
-ROBOT_IP = "192.168.1.112"  # Physical robot, if applicable
+ROBOT_IP = "192.168.56.101"   # URSim
+#ROBOT_IP = "192.168.1.112"  # Physical robot, if applicable
 
 UPDATE_INTERVAL_MS = 100 #  100 ms = 0.1 sec
 
@@ -44,6 +48,7 @@ class SafetyDashboard(QtWidgets.QMainWindow):
         # Build interface
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        self.log_path = self.create_csv_log()
 
         # Preset Safety parameters
         self.ui.value_vel_limit.setText(f"{security_policy.MAX_VELOCITY} m/s")
@@ -124,6 +129,32 @@ class SafetyDashboard(QtWidgets.QMainWindow):
             description = data.get("raw_command") or data.get("reason") or str(data)
             self.add_log_entry(str(event_type or "Event"), str(description))
 
+    # start new csv file in same file as live_display.py
+    def create_csv_log(self):
+        timestamp = datetime.now().strftime(
+            f"%m_%d_%Y_%H-%M-%S"
+        )
+        path = Path.cwd() / f"LOG_{timestamp}.csv"
+        suffix = 2
+        while True:
+            try:
+                log_file = path.open("x", encoding="utf-8", newline="")
+            except FileExistsError:
+                path = path.with_name(f"LOG_{timestamp}_{suffix}.csv")
+                suffix += 1
+                continue
+            except OSError as error:
+                print(f"Could not create CSV log {path}: {error}", file=sys.stderr)
+                return None
+
+            try:
+                with log_file:
+                    csv.writer(log_file).writerow(("Time", "Type", "Description"))
+            except OSError as error:
+                print(f"Could not initialize CSV log {path}: {error}", file=sys.stderr)
+                return None
+            return path
+
     # Inserts a new row into the QTableWidget
     # Insert at the top (row 0) so newest events are always visible
     def add_log_entry(self, event_type, description):
@@ -135,6 +166,15 @@ class SafetyDashboard(QtWidgets.QMainWindow):
         # Cap UI memory use; the on-screen log is not a persistent audit file.
         if table.rowCount() > 1000:
             table.removeRow(table.rowCount() - 1)
+
+        # add entry to the csv file
+        entry = (datetime.now().strftime("%H:%M:%S"), str(event_type), str(description))
+        if self.log_path is not None:
+            try:
+                with self.log_path.open("a", encoding="utf-8", newline="") as log_file:
+                    csv.writer(log_file).writerow(entry)
+            except OSError as error:
+                print(f"Could not write to CSV log {self.log_path}: {error}", file=sys.stderr)
 
     def trigger_manual_stop(self):
         """Fires when the E-STOP button is clicked."""
