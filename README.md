@@ -19,7 +19,7 @@ Download the four main project files and any of the motion codes to test.
 # Safe motion codes
 >ROBOT_IP needs to be changed to the IP of the _user's cobot_. 
 - **box_move.py**: Makes a small square (0.2 meter) in the X and Y directions
-- **movement_rtde.py**: Uses both movement types (moveL, & moveJ) to move in each direction and each joint individually
+- **movement_rtde.py**: Uses both movement types (moveL & moveJ) to move in each direction and each joint individually
 
 >_movement_rtde has only been used in simulation and not an actual cobot_
 - **simple_pick_place.py**: Performs a pick and place operation. Requires Gripper.script to close/open a Robitiq Gripper attachment
