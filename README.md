@@ -22,7 +22,7 @@ Download the four main project files and any of the motion codes to test.
 - **movement_rtde.py**: Uses both movement types (moveL & moveJ) to move in each direction and each joint individually
 
 >_movement_rtde has only been used in simulation and not an actual cobot_
-- **simple_pick_place.py**: Performs a pick and place operation. Requires Gripper.script to close/open a Robitiq Gripper attachment
+- **simple_pick_place.py**: Performs a pick and place operation. Requires Gripper.script to close/open a Robotiq Gripper attachment
 >_Gripper.script does not work in UR simulations_
 
 # Unsafe Violation tests
