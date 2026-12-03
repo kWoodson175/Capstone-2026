@@ -12,7 +12,7 @@ The results confirm that a light-weight, software solution can be used for the u
 
 ## System Architecture and Setup
 
-<img width="529" height="532" alt="New System map" src="https://github.com/user-attachments/assets/29c0c54f-b4ec-408c-95f3-97cb3a8b9ad3" />
+<img width="529" height="532" alt="New System map" src="https://github.com/user-attachments/assets/192316da-8d15-4d1f-b6ad-b445b9ef8649" />
 
 [Explain how commands, robot feedback, and security alerts move between
 the components shown in the diagram.]
@@ -20,6 +20,8 @@ the components shown in the diagram.]
 <img width="667" height="501" alt="Hardware set-up" src="https://github.com/user-attachments/assets/870e22a2-e30c-45c4-b1c3-73929bc77121" />
 
 ![Operator interface during a test run](images/interface.png)
+<img width="890" height="802" alt="Normal behavior 2026-11-17 144413" src="https://github.com/user-attachments/assets/3261530f-c97d-443f-9668-3f8285fd3f9d" />
+
 
 ## Demonstration Video
 
@@ -28,6 +30,7 @@ the components shown in the diagram.]
 [Briefly describe what the viewer will see the system do.]
 
 ## Project Poster and Acknowledgements
-<img width="2500" height="1875" alt="UR Cobot Research Poster" src="https://github.com/user-attachments/assets/5ba7a014-8422-435d-99f4-7218f41e733a" />
+<img width="2500" height="1875" alt="UR Cobot Research Poster" src="https://github.com/user-attachments/assets/ccedfed0-1d49-4cd0-bd1c-e293095dd858" />
+
 
 We’d like to acknowledge and give thanks to Dr. Vedang Chauhan for the guidance and assistance in the research and implementation of our framework.
