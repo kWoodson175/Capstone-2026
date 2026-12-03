@@ -112,8 +112,8 @@
   <main class="container">
     <section id="about">
       <h2>Project overview</h2>
-      <p>This project presents a cybersecurity framework for collaborative robots (cobots). The system consists of Universal Robot’s UR7e-Series collaborative robot arm connected via Ethernet cable to a Windows host laptop that runs our Python-based proxy and Graphical User Interface (GUI) display. This authorization and threshold-based gateway aims to harden remote communication in cobots. It ensures that only whitelisted IP addresses can command the robot. It also enforces virtual safety limits on motion commands, so the robot can't be pushed too fast or too far. 
-	<br>During evaluation tests, our project demonstrated consistent blockage and halted movement in case of IP or motion violations. The results confirm that a light-weight, software solution can be used for the unique safety, performance, and availability requirements of Industrial Control Systems (ICS).</br></p>
+      <p>This project presents a cybersecurity framework for collaborative robots (cobots) to prevent personnel injuries or property damage caused by unrestrained, unverified movements of the robot. This authorization and threshold-based gateway aims to harden remote communication in cobots. It ensures that only whitelisted IP addresses can command the robot. It also enforces virtual safety limits on motion commands, so the robot won't move too fast or too far. 
+	<br><br>During evaluation tests, our project demonstrated consistent blockage and halted movement in case of IP or motion violations. The results confirm that a light-weight, software solution can be used for the unique safety, performance, and availability requirements of Industrial Control Systems (ICS).</br></br></p>
     </section>
 
     <section id="poster">
@@ -131,12 +131,12 @@
         <img src="Git Images\New System map.jpg"
              alt="Functional block diagram of the cobot and monitoring system">
         <figcaption>Logic Flowchart</figcaption>
-	<p>When a human operator issues a motion command to the robot, the Windows host laptop intercepts the TCP/IP packet. Our security gateway checks that the IP address is on the whitelist and the velocity, acceleration, and other values are within safety thresholds. If everything passes the safety tests, the motion command is forwarded onto and executed by the robot. The laptop also displays the GUI dashboard, so the operator can be aware of security events, status updates and robot telemetry gathered from the robot</p>
+	<p>When a human operator issues a motion command to the robot, the Windows host laptop intercepts the TCP/IP packet. Our security gateway checks that the IP address is on the whitelist and the velocity, acceleration, and other values are within safety thresholds. If everything passes the safety tests, the motion command is forwarded on to and executed by the robot. The laptop also displays our GUI dashboard, so the operator can be aware of security events, status updates and robot telemetry gathered from the robot</p>
       </figure>
       <div class="gallery">
         <figure>
           <img src="Git Images\Screenshot 2026-12-03 114158.png" alt="Cobot hardware setup">
-          <figcaption>Hardware setup ft. Universal Robot collaborative arm connected via Ethernet cable to a Windows laptop</figcaption>
+          <figcaption>Hardware setup ft. Universal Robot cobot connected via Ethernet cable to a Windows laptop running Python code</figcaption>
         </figure>
         <figure>
           <img src="Git Images\Normal behavior 2026-11-17 144413.png" alt="GUI interface during safe operation">
