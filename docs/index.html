@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Cobot Teleoperation</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font: 1rem/1.65 system-ui, sans-serif;
+      color: #192a36;
+      background: #f3f7f8;
+    }
+
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    header {
+      color: #f5fbfc;
+      background: #112b38;
+      padding-bottom: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.4rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid #49616c;
+    }
+
+    nav a { color: inherit; }
+    a { text-underline-offset: .2em; }
+    main a { color: #075c5b; }
+
+    .hero, .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .hero { padding-top: clamp(2rem, 5vw, 4rem); }
+
+    h1, h2 { line-height: 1.12; margin: 0 0 1rem; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+
+    p { max-width: 68ch; }
+    img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+
+    .button {
+      display: inline-block;
+      padding: .65rem 1.1rem;
+      border-radius: .45rem;
+      background: #a8ede4;
+      color: #112b38;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    main { padding-block: 2rem; }
+
+    section {
+      margin-bottom: 1.25rem;
+      padding: clamp(1.25rem, 4vw, 2.75rem);
+      background: white;
+      border: 1px solid #d7e2e6;
+      border-radius: .9rem;
+    }
+
+    figure { margin: 1.25rem 0 0; }
+    figcaption { margin-top: .5rem; color: #405560; }
+
+    @media (max-width: 720px) {
+      .hero, .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Project sections">
+        <a href="#about">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#demo">Demo</a>
+        <a href="#poster">Poster</a>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <h1>A Cybersecurity Framework for Collaborative Robots: Intrusion Detection and Context-Aware Command Filtering</h1>
+          <p><strong>Team</strong> · Eduardo Sandoval & Katherine Woodson<br>
+             <strong>Faculty advisor</strong> · Dr. Vedang Chauhan</p>
+          <a class="button" href="#demo">Watch demo</a>
+        </div>
+        <img src="C:\Users\k8ie1\Capstone\Git Images\Screenshot 2026-12-03 114158.png"
+             alt="Hardware setup used in the project">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <h2>Project overview</h2>
+      <p>This project presents a cybersecurity framework for collaborative robots (cobots). 
+        The system consists of Universal Robot’s UR7e-Series collaborative robot arm connected 
+        via Ethernet cable to a Windows host laptop that runs our Python-based proxy and Graphical 
+        User Interface (GUI) display. The proposed methodology is an authorization and threshold-based 
+        gateway. The proxy intercepts and parses packets on their way to the robot. IP addresses are 
+        compared to a whitelist of authorized IPs. Velocity, acceleration, and coordinates must be within 
+        our pre-configured safety thresholds. This approach aims to harden remote communication in cobots. 
+        Experimental validation demonstrates consistent blockage and halted movement in case of IP or 
+        motion violations. The results confirm that a light-weight, software solution can be used for the 
+        unique safety, performance, and availability requirements of Industrial Control Systems (ICS).</p>
+    </section>
+
+    <section id="architecture">
+      <h2>System architecture</h2>
+      <figure>
+        <img src="C:\Users\k8ie1\Capstone\Git Images\New System map.jpg"
+             alt="Functional block diagram of the cobot and monitoring system">
+        <figcaption>[Explain how commands, feedback, and alerts move through the system.]</figcaption>
+      </figure>
+      <div class="gallery">
+        <figure>
+          <img src="images/robot-setup.jpg" alt="Cobot hardware setup">
+          <figcaption>Cobot and test workstation</figcaption>
+        </figure>
+        <figure>
+          <img src="images/interface.png" alt="Monitoring interface during a test">
+          <figcaption>Monitoring interface during a test</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2>Demonstration</h2>
+      <p>[Tell viewers what they’ll see the robot and monitoring interface do.]</p>
+      <a class="button" href="https://REPLACE-WITH-VIDEO-URL">Play demonstration video</a>
+    </section>
+
+    <section id="poster">
+      <h2>Project poster</h2>
+      <figure>
+        <a href="images/poster.png">
+          <img src="images/poster.png"
+               alt="Final capstone poster. Open the image to view it at full size.">
+        </a>
+        <figcaption><a href="images/poster.png">Open full-size poster</a></figcaption>
+      </figure>
+      <h2>Acknowledgements</h2>
+      <p>[Thank the people or groups who supported the project and describe their contributions.]</p>
+    </section>
+  </main>
+</body>
+</html>
