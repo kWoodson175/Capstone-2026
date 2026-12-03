@@ -7,32 +7,40 @@
   <style>
     * { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      font: 1rem/1.65 system-ui, sans-serif;
-      color: #192a36;
-      background: #f3f7f8;
-    }
-
-    .container { width: min(1120px, 92%); margin-inline: auto; }
-
+    body,
     header {
-      color: #f5fbfc;
-      background: #112b38;
-      padding-bottom: clamp(2.5rem, 6vw, 5rem);
+      background: #000;
+      color: #f5f5f5;
     }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .6rem 1.4rem;
-      padding-block: 1.25rem;
-      border-bottom: 1px solid #49616c;
+    
+    section {
+      background: #141414;
+      border-color: #333;
     }
-
-    nav a { color: inherit; }
-    a { text-underline-offset: .2em; }
-    main a { color: #075c5b; }
+    
+    figcaption {
+      color: #c5c5c5;
+    }
+    
+    main a:not(.button) {
+      color: #a8ede4;
+    }
+    
+    .hero > h1 {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    
+    .hero > h1 > span {
+      display: block;
+      margin-top: .5rem;
+      color: #a8ede4;
+      font-size: .6em;
+      font-weight: 500;
+    }
 
     .hero, .gallery {
       display: grid;
@@ -83,9 +91,10 @@
     <div class="container">
       
       <div class="hero">
+        <h1>A Cybersecurity Framework for Collaborative Robots: 
+            Intrusion Detection and Context-Aware Command Filtering
+        </h1>
         <div>
-          <h1>A Cybersecurity Framework for Collaborative Robots: 
-            Intrusion Detection and Context-Aware Command Filtering</h1>
           <p><strong>Team</strong> · Eduardo Sandoval & Katherine Woodson<br>
              <strong>Faculty advisor</strong> · Dr. Vedang Chauhan</p>
       </div>
