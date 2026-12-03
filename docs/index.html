@@ -11,7 +11,7 @@
       margin: 0;
       font: 1rem/1.65 system-ui, sans-serif;
       color: #192a36;
-      background: #f3f7f8;
+      background: #000;
     }
 
     .container { width: min(1120px, 92%); margin-inline: auto; }
@@ -47,7 +47,7 @@
     h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
     h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
 
-    p { max-width: 68ch; }
+    p { max-width: none; }
     img { display: block; width: 100%; height: auto; border-radius: .65rem; }
 
     .button {
@@ -65,26 +65,44 @@
     section {
       margin-bottom: 1.25rem;
       padding: clamp(1.25rem, 4vw, 2.75rem);
-      background: white;
+      color: white;
+      background: #112b38;
       border: 1px solid #d7e2e6;
       border-radius: .9rem;
     }
 
     figure { margin: 1.25rem 0 0; }
-    figcaption { margin-top: .5rem; color: #405560; }
+    figcaption { margin-top: .5rem; color: grey; }
 
     @media (max-width: 720px) {
       .hero, .gallery { grid-template-columns: 1fr; }
     }
+
+.project-title {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.8rem, 3.4vw, 3.25rem);
+}
+
+.project-title span {
+  font-size: clamp(1.8rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+}
+
   </style>
 </head>
 <body>
   <header>
     <div class="container">
+
+	<h1 class="project-title">
+		A Cybersecurity Framework for Collaborative Robots:
+  		<span><br>Intrusion Detection and Context-Aware Command Filtering</br></span>
+	</h1>
       
       <div class="hero">
         <div>
-          <h1>A Cybersecurity Framework for Collaborative Robots: Intrusion Detection and Context-Aware Command Filtering</h1>
           <p><strong>Team</strong> · Eduardo Sandoval & Katherine Woodson<br>
              <strong>Faculty advisor</strong> · Dr. Vedang Chauhan</p>
       </div>
@@ -94,52 +112,43 @@
   <main class="container">
     <section id="about">
       <h2>Project overview</h2>
-      <p>This project presents a cybersecurity framework for collaborative robots (cobots). 
-        The system consists of Universal Robot’s UR7e-Series collaborative robot arm connected 
-        via Ethernet cable to a Windows host laptop that runs our Python-based proxy and Graphical 
-        User Interface (GUI) display. The proposed methodology is an authorization and threshold-based 
-        gateway. The proxy intercepts and parses packets on their way to the robot. IP addresses are 
-        compared to a whitelist of authorized IPs. Velocity, acceleration, and coordinates must be within 
-        our pre-configured safety thresholds. This approach aims to harden remote communication in cobots. 
-        Experimental validation demonstrates consistent blockage and halted movement in case of IP or 
-        motion violations. The results confirm that a light-weight, software solution can be used for the 
-        unique safety, performance, and availability requirements of Industrial Control Systems (ICS).</p>
+      <p>This project presents a cybersecurity framework for collaborative robots (cobots). The system consists of Universal Robot’s UR7e-Series collaborative robot arm connected via Ethernet cable to a Windows host laptop that runs our Python-based proxy and Graphical User Interface (GUI) display. This authorization and threshold-based gateway aims to harden remote communication in cobots. It ensures that only whitelisted IP addresses can command the robot. It also enforces virtual safety limits on motion commands, so the robot can't be pushed too fast or too far. 
+	<br>During evaluation tests, our project demonstrated consistent blockage and halted movement in case of IP or motion violations. The results confirm that a light-weight, software solution can be used for the unique safety, performance, and availability requirements of Industrial Control Systems (ICS).</br></p>
     </section>
 
     <section id="poster">
       <h2>Project poster</h2>
       <figure>
-        <a href="images/poster.png">
-          <img src="images/poster.png"
-               alt="Final capstone poster. Open the image to view it at full size.">
+          <img src="Git Images\UR Cobot Research Poster.jpg"
+           alt="Final capstone poster. Open the image to view it at full size.">
         </a>
-        <figcaption><a href="images/poster.png">Open full-size poster</a></figcaption>
       </figure>
     </section>
 
     <section id="architecture">
       <h2>System architecture</h2>
       <figure>
-        <img src="C:\Users\k8ie1\Capstone\Git Images\New System map.jpg"
+        <img src="Git Images\New System map.jpg"
              alt="Functional block diagram of the cobot and monitoring system">
-        <figcaption>[Explain how commands, feedback, and alerts move through the system.]</figcaption>
+        <figcaption>Logic Flowchart</figcaption>
+	<p>When a human operator issues a motion command to the robot, the Windows host laptop intercepts the TCP/IP packet. Our security gateway checks that the IP address is on the whitelist and the velocity, acceleration, and other values are within safety thresholds. If everything passes the safety tests, the motion command is forwarded onto and executed by the robot. The laptop also displays the GUI dashboard, so the operator can be aware of security events, status updates and robot telemetry gathered from the robot</p>
       </figure>
       <div class="gallery">
         <figure>
-          <img src="images/robot-setup.jpg" alt="Cobot hardware setup">
-          <figcaption>Cobot and test workstation</figcaption>
+          <img src="Git Images\Screenshot 2026-12-03 114158.png" alt="Cobot hardware setup">
+          <figcaption>Hardware setup ft. Universal Robot collaborative arm connected via Ethernet cable to a Windows laptop</figcaption>
         </figure>
         <figure>
-          <img src="images/interface.png" alt="Monitoring interface during a test">
-          <figcaption>Monitoring interface during a test</figcaption>
+          <img src="Git Images\Normal behavior 2026-11-17 144413.png" alt="GUI interface during safe operation">
+          <figcaption>GUI interface during safe operation</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="demo">
       <h2>Demonstration</h2>
-      <p>[Tell viewers what they’ll see the robot and monitoring interface do.]</p>
-      <a class="button" href="https://REPLACE-WITH-VIDEO-URL">Play demonstration video</a>
+      <figure>[INSERT PATH TO VIDEO HERE]</figure>
+      <figcaption></figcaption>
     </section>
 
     <section id="acknowledgement">
