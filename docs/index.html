@@ -7,40 +7,32 @@
   <style>
     * { box-sizing: border-box; }
 
-    body,
-    header {
-      background: #000;
-      color: #f5f5f5;
-    }
-    
-    section {
-      background: #141414;
-      border-color: #333;
-    }
-    
-    figcaption {
-      color: #c5c5c5;
-    }
-    
-    main a:not(.button) {
-      color: #a8ede4;
-    }
-    
-    .hero > h1 {
-      grid-column: 1 / -1;
+    body {
       margin: 0;
-      font-size: clamp(1.9rem, 4vw, 3.5rem);
-      line-height: 1.15;
-      text-wrap: balance;
+      font: 1rem/1.65 system-ui, sans-serif;
+      color: #192a36;
+      background: #000;
     }
-    
-    .hero > h1 > span {
-      display: block;
-      margin-top: .5rem;
-      color: #a8ede4;
-      font-size: .6em;
-      font-weight: 500;
+
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    header {
+      color: #f5fbfc;
+      background: #112b38;
+      padding-bottom: clamp(2.5rem, 6vw, 5rem);
     }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.4rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid #49616c;
+    }
+
+    nav a { color: inherit; }
+    a { text-underline-offset: .2em; }
+    main a { color: #075c5b; }
 
     .hero, .gallery {
       display: grid;
@@ -91,10 +83,8 @@
     <div class="container">
       
       <div class="hero">
-        <h1>A Cybersecurity Framework for Collaborative Robots: 
-            Intrusion Detection and Context-Aware Command Filtering
-        </h1>
         <div>
+          <h1>A Cybersecurity Framework for Collaborative Robots: Intrusion Detection and Context-Aware Command Filtering</h1>
           <p><strong>Team</strong> · Eduardo Sandoval & Katherine Woodson<br>
              <strong>Faculty advisor</strong> · Dr. Vedang Chauhan</p>
       </div>
@@ -154,7 +144,8 @@
 
     <section id="acknowledgement">
       <h2>Acknowledgements</h2>
-      <p>[Thank the people or groups who supported the project and describe their contributions.]</p>
+      <p>We’d like to acknowledge and give thanks to Dr. Vedang Chauhan for his guidance and assistance in the research and implementation of our framework.
+This project was a collaborative effort between two Information Technology students, Eduardo Sandoval and Katherine Woodson. Sandoval acted as the Network Security and IP Access Control Lead while Woodson acted as the Anomaly Detection and Threat Logging Lead.</p>
     </section>
   </main>
 </body>
